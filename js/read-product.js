@@ -1,0 +1,56 @@
+import { client } from "../client.js";
+import { closeSectionEdit } from "./close-section-edit.js";
+import { deleteProduct } from "./delete-product.js";
+import { setValuesInputs } from "./setValues-inputs.js";
+
+let app = document.querySelector("tbody");
+async function readProduct() {
+  let { data, error } = await client
+    .from("data")
+    .select("*")
+    .order("id", "asc");
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  app.innerHTML = data
+    .map((item) => {
+      let { id, title, description, category, price } = item;
+      return `
+      <tr class="product-${id}">
+        <td>${id}</td>
+        <td>${title}</td>
+        <td>${description}</td>
+        <td>${category}</td>
+        <td>${price}</td>
+        <td class="btn-edit-delete">
+          <button class="btn-edit" data-id="${id}">Edit</button>
+          <button class="btn-delete" data-id="${id}">Delete</button>
+        </td>
+      </tr>
+    `;
+    })
+    .join("");
+
+  let btnsEdit = document.querySelectorAll(".btn-edit-delete .btn-edit");
+  btnsEdit.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      let productId = +btn.dataset.id;
+      setValuesInputs(productId);
+    });
+  });
+
+  let btnsDelete = document.querySelectorAll(".btn-edit-delete .btn-delete");
+  btnsDelete.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      let productId = +btn.dataset.id;
+      deleteProduct(productId);
+    });
+  });
+
+  closeSectionEdit();
+}
+
+export { readProduct };

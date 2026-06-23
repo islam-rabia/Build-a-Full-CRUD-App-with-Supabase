@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <figure>
+        <img src="./image/1600w-HF7BJlw6ncg-removebg-preview.png" alt="" />
+      </figure>
+
+      <a class="btn-add" href="./dashboard.html">Add Product</a>
+    </header>
+
+    <section>
+      <h2>All Products</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>Product Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Edit and delete</th>
+          </tr>
+        </thead>
+
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div class="edit-product">
+      <div class="close-section">
+        <button type="button" class="btn-close">
+          <span>close section</span>
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <form action="">
+        <h2>Edit Product</h2>
+
+        <ul class="inputs-product-list">
+          <li class="name-product">
+            <input id="title" type="text" />
+            <label for="title">Product Name :</label>
+          </li>
+
+          <li class="desc-product">
+            <input
+              id="title"
+              value="food provides essential nutrients for over all health and well-being"
+              type="text"
+            />
+            <label for="title">Description :</label>
+          </li>
+
+          <li class="category-product">
+            <input id="category" type="text" />
+            <label for="category">Category :</label>
+          </li>
+
+          <li class="price-product">
+            <input id="price" type="number" />
+            <label for="price">Price :</label>
+          </li>
+        </ul>
+
+        <button type="button" class="btn-edit">Edit product</button>
+      </form>
+    </div>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

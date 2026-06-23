@@ -1,0 +1,32 @@
+import { client } from "../client.js";
+import { updateProduct } from "./update-product.js";
+
+async function setValuesInputs(productId) {
+  let inputsList = document.querySelector(".inputs-product-list");
+  let inputName = inputsList.querySelector(".name-product input");
+  let inputDesc = inputsList.querySelector(".desc-product input");
+  let inputCategory = inputsList.querySelector(".category-product input");
+  let inputPrice = inputsList.querySelector(".price-product input");
+
+  let { data: findProduct, error } = await client
+    .from("data")
+    .select()
+    .eq("id", productId)
+    .single();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (findProduct) {
+    inputName.value = findProduct.title;
+    inputDesc.value = findProduct.description;
+    inputCategory.value = findProduct.category;
+    inputPrice.value = findProduct.price;
+  }
+
+  updateProduct(productId, inputName, inputDesc, inputCategory, inputPrice);
+}
+
+export { setValuesInputs };

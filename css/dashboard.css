@@ -1,0 +1,251 @@
+* {
+  padding: 0%;
+  margin: 0%;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("../image/canva-four-slices-of-delicious-pizza-with-olives\,-tomatoes-and-basil\,-floating-against-a-black-background-MAG_l4pgh2o.webp");
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 100%;
+  height: 100vh;
+  background-attachment: fixed;
+  background-position: center;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: white;
+  height: 100vh;
+  width: 100%;
+  max-width: 335px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding-inline: 20px;
+  z-index: 1;
+  transform: translateX(-105%);
+  opacity: 0;
+  transition-duration: .5s;
+
+  &.active {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+
+  figure {
+    display: flex;
+    margin-inline: auto;
+    max-width: 234px;
+    height: -webkit-fit-content;
+    height: -moz-fit-content;
+    height: fit-content;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  nav {
+    .navbar-list {
+      display: grid;
+      gap: 40px;
+
+      li {
+        position: relative;
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-family: sans-serif;
+        text-decoration: none;
+        width: -webkit-fit-content;
+        width: -moz-fit-content;
+        width: fit-content;
+
+        &:after {
+          content: "";
+          position: absolute;
+          top: 33px;
+          left: 0;
+          width: 0px;
+          height: 1px;
+          background-color: #ff5a1f;
+          transition-duration: .5s;
+        }
+
+        a {
+          text-decoration: none;
+          color: black;
+        }
+
+        ion-icon {
+          color: #FF5722;
+          font-size: 25px;
+        }
+      }
+
+      li.active::after {
+        width: 100%;
+      }
+    }
+  }
+
+  .close-slider {
+    margin-top: auto;
+    margin-bottom: 50px;
+    margin-inline: auto;
+
+    .btn-close {
+      background-color: red;
+      color: white;
+    }
+  }
+}
+
+section {
+  display: flex;
+  justify-content: center;
+  margin-block: auto;
+
+  form {
+    padding-inline: 30px;
+    padding-block: 30px;
+    width: 100%;
+    max-width: 717px;
+    background: rgba(255, 255, 255, .85);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .1);
+
+    h2 {
+      font-family: cursive;
+      font-size: 31px;
+      color: #FF5722;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .inputs-product-list {
+      list-style: none;
+      display: grid;
+      gap: 20px;
+
+      li {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 10px;
+
+        input {
+          background: transparent;
+          width: 100%;
+          padding: 12px 15px;
+          border: 1px solid #c3c3c3;
+          border-radius: 8px;
+          font-size: 15px;
+          transition: .3s;
+        }
+
+        input:focus {
+          outline: none;
+          border-color: #ff5a1f;
+          box-shadow: 0 0 10px rgba(255, 90, 31, .25);
+        }
+
+        label {
+          font-size: 18px;
+          font-family: sans-serif;
+        }
+
+      }
+    }
+
+    .btn-add {
+      background: #ff5a1f;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 35px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 30px;
+      margin-inline: auto;
+      display: flex;
+      transition: .3s;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-add:active {
+      transform: scale(.95);
+    }
+  }
+}
+
+.open-slider {
+  position: absolute;
+  top: 50%;
+  left: 25px;
+  transform: translateY(-50%);
+}
+
+.btn-open,
+.btn-close {
+  padding-inline: 10px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  height: 35px;
+  border-radius: 9px;
+  font-size: 17px;
+  border: hidden;
+  outline: none;
+  cursor: pointer;
+  transition-duration: .1s;
+  background-color: rgba(255, 255, 255, 0.699);
+
+  ion-icon {
+    display: flex;
+    margin-inline: auto;
+    transition-duration: 1.9s;
+  }
+
+  &:hover {
+    span {
+      display: block;
+    }
+
+    ion-icon {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+.btn-open span,
+.btn-close span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: 0.3s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.btn-open:hover span,
+.btn-close:hover span {
+  opacity: 1;
+  width: 90px;
+}
