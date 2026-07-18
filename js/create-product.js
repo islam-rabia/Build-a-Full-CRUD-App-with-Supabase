@@ -6,6 +6,7 @@ function createProduct() {
   let inputDesc = inputsList.querySelector(".desc-product input");
   let inputCategory = inputsList.querySelector(".category-product input");
   let inputPrice = inputsList.querySelector(".price-product input");
+  let inputImage = inputsList.querySelector(".image-product input");
   let btnAdd = document.querySelector(".btn-add");
 
   btnAdd.addEventListener("click", async () => {
@@ -13,7 +14,8 @@ function createProduct() {
       inputName.value !== "" &&
       inputDesc.value !== "" &&
       inputCategory.value !== "" &&
-      inputPrice.value !== ""
+      inputPrice.value !== "" &&
+      inputImage.value !== ""
     ) {
       let { data, error } = await client
         .from("data")
@@ -22,7 +24,8 @@ function createProduct() {
             title: inputName.value,
             description: inputDesc.value,
             category: inputCategory.value,
-            price: inputPrice.value
+            price: inputPrice.value,
+            image_url: `https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image/${inputImage.value}.png`
           }
         ])
         .select("*");
@@ -36,6 +39,7 @@ function createProduct() {
       inputName.value = "";
       inputCategory.value = "";
       inputPrice.value = "";
+      inputImage.value = "";
     } else {
       console.error("please file inputs");
     }

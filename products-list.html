@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/products-list.css" />
+    <title>All Products</title>
+  </head>
+  <body>
+    <header>
+      <figure>
+        <img src="./image/1600w-HF7BJlw6ncg-removebg-preview.png" alt="" />
+      </figure>
+
+      <nav>
+        <ul class="navbar-list">
+          <li><a href="./index.html">Home</a></li>
+          <li class="active">
+            <a href="./products-list.html">All Products</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="btn-add" href="./dashboard.html">Add Product</a>
+    </header>
+
+    <section>
+      <h2>Top dishes near you</h2>
+      <ul class="products-list"></ul>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"></script>
+    <script type="module" src="./js/products-list.js"></script>
+  </body>
+</html>

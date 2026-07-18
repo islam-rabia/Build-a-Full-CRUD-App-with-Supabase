@@ -166,7 +166,17 @@ section {
           font-size: 18px;
           font-family: sans-serif;
         }
+      }
 
+      .image-and-category {
+        display: flex;
+        flex-direction: row;
+
+        div {
+          width: 100%;
+          display: grid;
+          gap: 10px;
+        }
       }
     }
 

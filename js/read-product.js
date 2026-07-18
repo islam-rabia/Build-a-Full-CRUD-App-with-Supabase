@@ -17,10 +17,15 @@ async function readProduct() {
 
   app.innerHTML = data
     .map((item) => {
-      let { id, title, description, category, price } = item;
+      let { id, image_url, title, description, category, price } = item;
       return `
       <tr class="product-${id}">
         <td>${id}</td>
+        <td>
+          <figure>
+            <img src="${image_url}" alt="${title}" />
+          </figure>
+        </td>
         <td>${title}</td>
         <td>${description}</td>
         <td>${category}</td>
