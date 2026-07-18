@@ -161,6 +161,17 @@ section {
       display: grid;
       gap: 20px;
 
+      .image-and-category {
+        display: flex;
+        flex-direction: row;
+
+        div {
+          width: 100%;
+          display: grid;
+          gap: 10px;
+        }
+      }
+
       li {
         display: flex;
         flex-direction: column-reverse;

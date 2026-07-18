@@ -7,6 +7,7 @@ async function setValuesInputs(productId) {
   let inputDesc = inputsList.querySelector(".desc-product input");
   let inputCategory = inputsList.querySelector(".category-product input");
   let inputPrice = inputsList.querySelector(".price-product input");
+  let inputImageUrl = inputsList.querySelector(".image-product input");
 
   let { data: findProduct, error } = await client
     .from("data")
@@ -24,9 +25,17 @@ async function setValuesInputs(productId) {
     inputDesc.value = findProduct.description;
     inputCategory.value = findProduct.category;
     inputPrice.value = findProduct.price;
+    inputImageUrl.value = findProduct.image_url;
   }
 
-  updateProduct(productId, inputName, inputDesc, inputCategory, inputPrice);
+  updateProduct(
+    productId,
+    inputName,
+    inputDesc,
+    inputCategory,
+    inputPrice,
+    inputImageUrl
+  );
 }
 
 export { setValuesInputs };
