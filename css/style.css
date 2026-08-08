@@ -177,6 +177,25 @@ section {
         flex-direction: column-reverse;
         gap: 10px;
 
+        select {
+          background: transparent;
+          width: 100%;
+          padding: 12px 6px;
+          border: 1px solid #c3c3c3;
+          border-radius: 8px;
+          font-size: 15px;
+          transition: .3s;
+          -moz-appearance: none;
+          -webkit-appearance: none;
+          appearance: none;
+        }
+
+        select:focus {
+          outline: none;
+          border-color: #ff5a1f;
+          box-shadow: 0 0 10px rgba(255, 90, 31, .25);
+        }
+
         input {
           background: transparent;
           width: 100%;

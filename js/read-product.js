@@ -7,7 +7,7 @@ let app = document.querySelector("tbody");
 async function readProduct() {
   let { data, error } = await client
     .from("data")
-    .select("*")
+    .select(`*, categories(*)`)
     .order("id", "asc");
 
   if (error) {
@@ -15,9 +15,18 @@ async function readProduct() {
     return;
   }
 
+  console.log(data);
+
   app.innerHTML = data
     .map((item) => {
-      let { id, image_url, title, description, category, price } = item;
+      let {
+        id,
+        image_url,
+        title,
+        description,
+        categories: { name },
+        price
+      } = item;
       return `
       <tr class="product-${id}">
         <td>${id}</td>
@@ -28,7 +37,7 @@ async function readProduct() {
         </td>
         <td>${title}</td>
         <td>${description}</td>
-        <td>${category}</td>
+        <td>${name}</td>
         <td>${price}</td>
         <td class="btn-edit-delete">
           <button class="btn-edit" data-id="${id}">Edit</button>

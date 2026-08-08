@@ -18,7 +18,7 @@ function updateProduct(
       .update({
         title: inputName.value,
         description: inputDesc.value,
-        category: inputCategory.value,
+        category_id: +inputCategory.value,
         price: inputPrice.value,
         image_url: `https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image/${inputImageUrl.value}.png`
       })
@@ -30,7 +30,6 @@ function updateProduct(
       return;
     }
 
-    console.log(data);
     readProduct();
     section.classList.remove("show");
   };
