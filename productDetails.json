@@ -1,0 +1,32 @@
+[
+  {
+    "description": "Cup Cake is a delicious and soft dessert made with the finest ingredients. It's perfect for any occasion and loved by everyone.",
+    "material": "Flour & Chocolate",
+    "dimensions": "10 × 10 × 8 cm",
+    "weight": "250 g",
+    "brand": "Sweet Bakery",
+    "stoke": "100 g",
+    "quantity": 0,
+    "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/cup-cake"
+  },
+  {
+    "description": "Cheese Pasta is Creamy and delicious pasta prepared with rich cheese sauce and premium ingredients.",
+    "material": "Pasta & Cheese",
+    "dimensions": "20 × 15 × 5 cm",
+    "weight": "350 g",
+    "brand": "Pasta House",
+    "stoke": "150 g",
+    "quantity": 0,
+    "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/cheese-pasta"
+  },
+  {
+    "description": "Bread Sandwich is a delicious and freshly prepared sandwich made with quality ingredients. It's a simple and tasty choice for a quick and satisfying meal.",
+    "material": "Bread, cheese & vegetables",
+    "dimensions": "15 × 10 × 5 cm",
+    "weight": "250 g",
+    "brand": "Fresh Bakery",
+    "stoke": "150 g",
+    "quantity": 0,
+    "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/bread-sandwich"
+  }
+]
