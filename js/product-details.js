@@ -1,5 +1,6 @@
 import { client } from "../client.js";
 import { changeImageProduct } from "./change-img-product.js";
+import { updateQuantity } from "./update-quantity.js";
 
 async function getAllData() {
   let { data, error } = await client
@@ -112,13 +113,13 @@ function handleProductsDetails(product) {
             <h4>Quantity</h4>
             <ul class="increment_decrement">
               <li>
-                <button type="button" class="increment">+</button>
+                <button type="button" class="btn-increment" data-id="${id}">+</button>
               </li>
               <li>
-                <p>${quantity}</p>
+                <p id="quantity" class="quantity-${id}" data-id="${id}">${quantity}</p>
               </li>
               <li>
-                <button type="button" class="decrement">-</button>
+                <button type="button" class="btn-decrement" data-id="${id}">-</button>
               </li>
             </ul>
           </div>
@@ -164,6 +165,18 @@ function handleProductsDetails(product) {
   `;
 
   changeImageProduct();
+
+  let btnIncrement = document.querySelector(".btn-increment");
+  btnIncrement.addEventListener("click", () => {
+    let productId = +btnIncrement.dataset.id;
+    updateQuantity(productId, "increment");
+  });
+
+  let btnDecrement = document.querySelector(".btn-decrement");
+  btnDecrement.addEventListener("click", () => {
+    let productId = +btnDecrement.dataset.id;
+    updateQuantity(productId, "decrement");
+  });
 }
 
 getAllData();
