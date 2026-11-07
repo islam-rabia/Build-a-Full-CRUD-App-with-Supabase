@@ -1,10 +1,26 @@
 import { client } from "../client.js";
 
 async function updateQuantity(productId, action) {
+  let { data: cartProduct, error: errorProduct } = await client
+    .from("cart")
+    .select("*")
+    .eq("product_id", productId)
+    .maybeSingle();
+
+  if (errorProduct) {
+    console.error(errorProduct);
+    return;
+  }
+
+  if (cartProduct == null) {
+    console.error("product is not in cart");
+    return;
+  }
+
   let { data, error } = await client
     .from("product_details")
     .select("*")
-    .eq("id", productId)
+    .eq("product_id", productId)
     .single();
 
   if (error) {
@@ -25,7 +41,7 @@ async function updateQuantity(productId, action) {
   let { data: updateData, error: updateError } = await client
     .from("product_details")
     .update({ quantity: newQuantity })
-    .eq("id", productId)
+    .eq("product_id", productId)
     .select()
     .single();
 
@@ -34,8 +50,17 @@ async function updateQuantity(productId, action) {
     return;
   }
 
-  let quantityElement = document.querySelector(`.quantity-${productId}`);
-  quantityElement.innerHTML = newQuantity;
+  let parentList = document.querySelector(".products-list");
+  if (parentList) {
+    let quantityElement = parentList.querySelector(`.quantity-${productId}`);
+    quantityElement.innerHTML = updateData.quantity;
+  }
+
+  let cartDrawer = document.querySelector(".cart-drawer-list");
+  if (cartDrawer) {
+    let quantityElement = cartDrawer.querySelector(`.quantity-${productId}`);
+    quantityElement.innerHTML = updateData.quantity;
+  }
 }
 
 export { updateQuantity };

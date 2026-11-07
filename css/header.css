@@ -1,3 +1,9 @@
+* {
+  padding: 0%;
+  margin: 0%;
+  box-sizing: border-box;
+}
+
 header {
   display: flex;
   flex-direction: column;
@@ -10,8 +16,8 @@ header {
   margin-block: 20px;
   border-radius: 20px;
   padding-inline: 16px;
-  padding-block: 16px;
-  margin-inline: 20px;
+  padding-block: 14px;
+  margin-inline: auto;
   width: calc(100% - 40px);
 
   figure {
@@ -35,13 +41,67 @@ header {
 
       li {
         position: relative;
-        padding-bottom: 5px;
+        padding-bottom: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        svg {
+          width: 21px;
+        }
 
         a {
           text-decoration: none;
           color: black;
           font-size: 19px;
           font-family: sans-serif;
+        }
+
+        button {
+          border: hidden;
+          background-color: transparent;
+          cursor: pointer;
+          font-size: 19px;
+          font-family: sans-serif;
+        }
+      }
+
+      .cart-item {
+        position: relative;
+        padding-bottom: 8px;
+      }
+
+      .cart-item.active {
+        color: #FF5722;
+        border-bottom: 1px solid #FF5722;
+
+        button {
+          color: #FF5722;
+        }
+      }
+
+      .cart-count {
+        width: 25px;
+        height: 24px;
+        color: white;
+        background-color: #FF5722;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        font-size: 16px;
+        font-family: sans-serif;
+        position: absolute;
+        top: -18px;
+        right: -21px;
+      }
+
+      li.active {
+        color: #FF5722;
+
+        a {
+          color: #FF5722;
         }
       }
     }
@@ -85,9 +145,9 @@ header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin-inline: 40px;
     padding-inline: 20px;
     width: calc(100% - 80px);
+    padding-block: 0px;
 
     figure {
       height: 90px;

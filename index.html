@@ -15,8 +15,18 @@
 
       <nav>
         <ul class="navbar-list">
-          <li class="active"><a href="./index.html">Home</a></li>
-          <li><a href="./products-list.html">All Products</a></li>
+          <li class="active">
+            <i data-lucide="house"></i>
+            <a href="./index.html">Home</a>
+          </li>
+          <li>
+            <i data-lucide="logs"></i>
+            <a href="./products-list.html">All Products</a>
+          </li>
+          <li>
+            <i data-lucide="shopping-cart"></i>
+            <a href="./cart.html">Cart</a>
+          </li>
         </ul>
       </nav>
 
@@ -46,7 +56,7 @@
       <div class="close-section">
         <button type="button" class="btn-close">
           <span>close section</span>
-          <ion-icon name="close-outline"></ion-icon>
+          <i data-lucide="x" style="width: 20px"></i>
         </button>
       </div>
 
@@ -109,5 +119,10 @@
     ></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"></script>
     <script type="module" src="js/main.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
   </body>
 </html>

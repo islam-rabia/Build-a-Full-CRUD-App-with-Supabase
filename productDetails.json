@@ -28,5 +28,25 @@
     "stoke": "150 g",
     "quantity": 0,
     "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/bread-sandwich"
+  },
+  {
+  "description": "Peri Peri Rolls are delicious and freshly prepared rolls filled with flavorful ingredients and a spicy peri peri taste. They are a perfect choice for a quick and satisfying meal.",
+  "material": "Bread, chicken, cheese & peri peri sauce",
+  "dimensions": "12 × 6 × 4 cm",
+  "weight": "180 g",
+  "brand": "Spicy Bites",
+  "stoke": "100 g",
+  "quantity": 0,
+  "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/peri-peri-rolls"
+  },
+  {
+  "description": "Vanilla Ice Cream is a smooth and creamy frozen dessert with a rich vanilla flavor and a deliciously sweet taste. It is a classic choice that can be enjoyed on its own or served with a variety of toppings.",
+  "material": "Milk, cream, sugar & vanilla",
+  "dimensions": "10 × 10 × 8 cm",
+  "weight": "200 g",
+  "brand": "Sweet Cream",
+  "stoke": "200 g",
+  "quantity": 0,
+  "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/vanilla-ice-cream"
   }
 ]

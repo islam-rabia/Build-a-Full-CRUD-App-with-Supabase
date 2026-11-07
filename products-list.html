@@ -15,9 +15,18 @@
 
       <nav>
         <ul class="navbar-list">
-          <li><a href="./index.html">Home</a></li>
-          <li class="active">
-            <a href="./products-list.html">All Products</a>
+          <li data-location="/index.html">
+            <i data-lucide="house"></i>
+            <a href="./index.html">Home</a>
+          </li>
+          <li data-location="/products-list.html" class="active">
+            <i data-lucide="logs"></i>
+            <a href="./products-list.html">Products</a>
+          </li>
+          <li data-location="/cart.html" class="cart-item">
+            <i data-lucide="shopping-cart"></i>
+            <button type="button" class="cart-btn">Cart</button>
+            <span class="cart-count">0</span>
           </li>
         </ul>
       </nav>
@@ -30,7 +39,33 @@
       <ul class="products-list"></ul>
     </section>
 
+    <aside>
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <div class="icon">
+            <i data-lucide="shopping-cart"></i>
+          </div>
+          <div class="cart-count">
+            <h1>Your Cart</h1>
+            <span>0 items in your cart</span>
+          </div>
+          <button title="Close Cart" type="button" class="btn-close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <ul class="cart-drawer-list"></ul>
+
+        <a href="./cart.html" class="view-cart">View Cart</a>
+      </div>
+    </aside>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/dist/umd/supabase.min.js"></script>
     <script type="module" src="./js/products-list.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
   </body>
 </html>
