@@ -2,7 +2,7 @@ import { client } from "../client.js";
 import { cartCount } from "./cart-count.js";
 import { handleDataCart } from "./handle-data-cart.js";
 import { handleDataDrawer } from "./handle-data-drawer.js";
-import { orderSummary } from "./order-Summary.js";
+import { orderSummary } from "./order-summary.js";
 
 function deleteProduct() {
   let btnsRemove = document.querySelectorAll(".btn-remove");
