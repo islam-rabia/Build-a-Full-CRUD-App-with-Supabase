@@ -48,5 +48,15 @@
   "stoke": "200 g",
   "quantity": 0,
   "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/vanilla-ice-cream"
+  },
+  {
+  "description": "Semen Noodles are delicious and flavorful noodles prepared with a blend of fresh ingredients and savory seasonings. They offer a satisfying taste and make a perfect choice for a quick and enjoyable meal.",
+  "material": "Wheat noodles, vegetables, spices & seasoning",
+  "dimensions": "15 × 10 × 5 cm",
+  "weight": "250 g",
+  "brand": "Golden Taste",
+  "stoke": "250 g",
+  "quantity": 0,
+  "image_url": "https://qzygeklhfdzinltvxnkc.supabase.co/storage/v1/object/public/image_details/semen-noodles"
   }
 ]

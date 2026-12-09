@@ -68,3 +68,5 @@ async function renderProducts() {
 renderProducts();
 cartDrawer();
 handleDataDrawer();
+
+export { renderProducts };

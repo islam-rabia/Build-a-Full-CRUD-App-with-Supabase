@@ -32,6 +32,7 @@ async function updateQuantity(productId, action) {
   if (action === "increment") {
     newQuantity = data.quantity + 1;
   } else if (action === "decrement") {
+    if (data.quantity === 1) return;
     newQuantity = data.quantity - 1;
   } else {
     console.error("invalid action");
@@ -59,6 +60,12 @@ async function updateQuantity(productId, action) {
   let cartDrawer = document.querySelector(".cart-drawer-list");
   if (cartDrawer) {
     let quantityElement = cartDrawer.querySelector(`.quantity-${productId}`);
+    quantityElement.innerHTML = updateData.quantity;
+  }
+
+  let parentCart = document.querySelector(".cart-list");
+  if (parentCart) {
+    let quantityElement = parentCart.querySelector(`.quantity-${productId}`);
     quantityElement.innerHTML = updateData.quantity;
   }
 }

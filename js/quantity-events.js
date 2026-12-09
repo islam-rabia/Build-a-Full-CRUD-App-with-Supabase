@@ -1,19 +1,41 @@
+import { orderSummary } from "../cart/order-Summary.js";
 import { updateQuantity } from "./update-quantity.js";
 
 function quantityEvents(parent) {
+  let orderSummaryList = document.querySelector(".order-summary-list");
+
   let btnIncrements = parent.querySelectorAll(".btn-increment");
   btnIncrements.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       let productId = +btn.dataset.id;
-      updateQuantity(productId, "increment");
+      await updateQuantity(productId, "increment");
+
+      if (orderSummaryList) {
+        let subtotalEle = orderSummaryList.querySelector(
+          ".subtotal .subtotal-price"
+        );
+        let totalPriceEle = parent.querySelector(".total-price span");
+        await orderSummary();
+        totalPriceEle.textContent = subtotalEle.textContent;
+      }
     });
   });
 
   let btnDecrements = parent.querySelectorAll(".btn-decrement");
   btnDecrements.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       let productId = +btn.dataset.id;
-      updateQuantity(productId, "decrement");
+      await updateQuantity(productId, "decrement");
+
+      if (orderSummaryList) {
+        let subtotalEle = orderSummaryList.querySelector(
+          ".subtotal .subtotal-price"
+        );
+        let totalPriceEle = parent.querySelector(".total-price span");
+
+        await orderSummary();
+        totalPriceEle.textContent = subtotalEle.textContent;
+      }
     });
   });
 }

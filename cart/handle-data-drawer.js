@@ -1,6 +1,7 @@
 import { client } from "../client.js";
 import { quantityEvents } from "../js/quantity-events.js";
 import { cartCount } from "./cart-count.js";
+import { deleteProduct } from "./delete-product.js";
 
 async function handleDataDrawer() {
   let { data, error } = await client
@@ -97,6 +98,8 @@ async function handleDataDrawer() {
 
   quantityEvents(app, data);
   cartCount();
+
+  deleteProduct();
 }
 
 export { handleDataDrawer };
