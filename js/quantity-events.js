@@ -1,4 +1,4 @@
-import { orderSummary } from "../cart/order-Summary.js";
+import { orderSummary } from "../cart/order-summary.js";
 import { updateQuantity } from "./update-quantity.js";
 
 function quantityEvents(parent) {
@@ -10,14 +10,7 @@ function quantityEvents(parent) {
       let productId = +btn.dataset.id;
       await updateQuantity(productId, "increment");
 
-      if (orderSummaryList) {
-        let subtotalEle = orderSummaryList.querySelector(
-          ".subtotal .subtotal-price"
-        );
-        let totalPriceEle = parent.querySelector(".total-price span");
-        await orderSummary();
-        totalPriceEle.textContent = subtotalEle.textContent;
-      }
+      if (orderSummaryList) await orderSummary();
     });
   });
 
@@ -27,15 +20,7 @@ function quantityEvents(parent) {
       let productId = +btn.dataset.id;
       await updateQuantity(productId, "decrement");
 
-      if (orderSummaryList) {
-        let subtotalEle = orderSummaryList.querySelector(
-          ".subtotal .subtotal-price"
-        );
-        let totalPriceEle = parent.querySelector(".total-price span");
-
-        await orderSummary();
-        totalPriceEle.textContent = subtotalEle.textContent;
-      }
+      if (orderSummaryList) await orderSummary();
     });
   });
 }
