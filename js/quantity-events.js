@@ -1,4 +1,4 @@
-import { orderSummary } from "../cart/order-Summary.js";
+import { orderSummary } from "../cart/order-summary.js";
 import { updateQuantity } from "./update-quantity.js";
 
 function quantityEvents(parent) {
